@@ -22,7 +22,7 @@ class Enforcer implements EnforcerInterface
      * @param string $name
      * @param string $role
      * @param object $sub
-     * @param object $obj
+     * @param ?object $obj
      * @return bool
      */
     public function enforce(string $name, $role, object $sub, $obj): bool
@@ -48,10 +48,10 @@ class Enforcer implements EnforcerInterface
      * If any role is allowed, the method returns true. If no roles are allowed or an exception occurs, it returns false.
      * @param string $name
      * @param UserInterface $user
-     * @param object $obj
+     * @param ?object $obj
      * @return bool
      */
-    public function enforceByUser(string $name, UserInterface $user, object $obj): bool
+    public function enforceByUser(string $name, UserInterface $user, ?object $obj): bool
     {
         try {
             foreach ($user->getRoles() as $role) {
@@ -81,7 +81,7 @@ class Enforcer implements EnforcerInterface
     /**
      * @throws AccessDeniedException
      */
-    public function enforceByUserOrFail(string $name, UserInterface $user, object $obj): void
+    public function enforceByUserOrFail(string $name, UserInterface $user, ?object $obj): void
     {
         if ($this->enforceByUser($name, $user, $obj)) {
             return;
